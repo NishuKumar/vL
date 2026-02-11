@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Dolly ❤️</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: 'Segoe UI', sans-serif;
+        background: linear-gradient(135deg, #ff758c, #ff7eb3);
+        color: white;
+        text-align: center;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .card {
+        width: 90%;
+        max-width: 420px;
+        background: rgba(255,255,255,0.15);
+        border-radius: 20px;
+        padding: 30px;
+        box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        animation: fadeIn 1.5s ease;
+    }
+
+    h1 {
+        font-size: 2rem;
+        margin-bottom: 10px;
+    }
+
+    p {
+        font-size: 1.1rem;
+        line-height: 1.7;
+    }
+
+    button {
+        margin-top: 20px;
+        padding: 14px 30px;
+        border: none;
+        border-radius: 30px;
+        background: white;
+        color: #ff4b7d;
+        font-size: 1rem;
+        cursor: pointer;
+    }
+
+    .hidden {
+        display: none;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(15px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card" id="screen1">
+    <h1>Hey Dolly 💖</h1>
+    <p>
+        I made something just for you…<br>
+        Please tap below 💌
+    </p>
+    <button id="openBtn">Open</button>
+</div>
+
+<div class="card hidden" id="screen2">
+    <h1>Promise Day 💍</h1>
+    <p>
+        Dolly,<br><br>
+        On this Promise Day, I promise to stand by you —
+        in every phase, every mood, every silence.
+        <br><br>
+        I promise to respect you, support you,
+        and protect your peace.
+        <br><br>
+        I promise to keep choosing you,
+        today and always.
+        <br><br>
+        You are deeply loved ❤️
+    </p>
+</div>
+
+<script>
+document.getElementById("openBtn").addEventListener("click", function () {
+    document.getElementById("screen1").classList.add("hidden");
+    document.getElementById("screen2").classList.remove("hidden");
+
+    const music = document.getElementById("bgMusic");
+    music.play().catch(() => {
+        console.log("Music blocked until interaction");
+    });
+});
+</script>
+
+</body>
+</html>
